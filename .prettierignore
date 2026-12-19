@@ -1,0 +1,13 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build and coverage
+dist
+coverage
+
+# Generated
+pnpm-lock.yaml
+
+# Docs stay hand-written
+*.md

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Tests
+coverage
+test-results
+playwright-report
+blob-report
+
+# Local environment
+.env
+.env.*
+*.local
+
+# OS and editor
+.DS_Store
+
+# Local Claude settings
+.claude/settings.local.json
