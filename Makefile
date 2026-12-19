@@ -1,14 +1,16 @@
-.PHONY: help deps setup dev dev-lan playground new-scene format lint typecheck test test-unit e2e shaders secrets build preview size check hooks-pre-commit hooks-commit-msg release clean
+.PHONY: help deps setup dev dev-lan playground new-scene mockup-shots mockup-video format lint typecheck test test-unit e2e shaders secrets build preview size check hooks-pre-commit hooks-commit-msg release clean
 
 help: deps
 	@printf '%s\n' \
 		'Targets:' \
 		'  help        List all targets' \
-		'  setup       Install locked dependencies and git hooks. The HTTPS certificate is BH-017.' \
+		'  setup       Install locked dependencies, git hooks and the local HTTPS certificate' \
 		'  dev         Dev server' \
-		'  dev-lan     Dev server over HTTPS on local Wi-Fi (BH-017)' \
+		'  dev-lan     Dev server over HTTPS on local Wi-Fi' \
 		'  playground  Scene playground' \
-		'  new-scene   Scaffold a scene. Usage: make new-scene NAME=x (BH-016)' \
+		'  new-scene   Scaffold a scene. Usage: make new-scene NAME=x' \
+		'  mockup-shots  Scene screenshots for agent review. Defaults: 10s at 2 fps' \
+		'  mockup-video  20s scene videos for human review' \
 		'  format      Format with Prettier' \
 		'  lint        Lint with ESLint' \
 		'  typecheck   Typecheck TypeScript and Svelte' \
@@ -29,17 +31,17 @@ deps:
 
 setup: deps
 	pnpm exec lefthook install
+	node scripts/dev-https.ts --setup
 	@printf '%s\n' \
 		'dependencies installed' \
-		'git hooks installed' \
-		'local HTTPS certificate: BH-017'
+		'git hooks installed'
 
 dev: deps
 	pnpm exec vite
 
 dev-lan: deps
-	@echo 'dev-lan is BH-017' >&2
-	@exit 1
+	node scripts/dev-https.ts --check
+	BHRAM_DEV_LAN=1 pnpm exec vite
 
 playground: deps
 	@echo 'the scene playground is not part of the skeleton yet' >&2
@@ -47,8 +49,13 @@ playground: deps
 
 new-scene: deps
 	@test -n '$(NAME)' || { echo 'NAME is required. Usage: make new-scene NAME=x' >&2; exit 1; }
-	@echo 'new-scene is BH-016' >&2
-	@exit 1
+	node scripts/new-scene.ts '$(NAME)'
+
+mockup-shots: deps
+	node scripts/mockup-review.ts shots $(if $(FILE),--file '$(FILE)') $(if $(SCENE),--scene '$(SCENE)') $(if $(DURATION),--duration '$(DURATION)') $(if $(FPS),--fps '$(FPS)')
+
+mockup-video: deps
+	node scripts/mockup-review.ts video $(if $(FILE),--file '$(FILE)') $(if $(SCENE),--scene '$(SCENE)') $(if $(DURATION),--duration '$(DURATION)')
 
 format: deps
 	pnpm exec prettier --write .
@@ -91,7 +98,7 @@ check: deps
 	@$(MAKE) secrets
 	pnpm exec knip
 	@dirs=''; \
-	for dir in ui shared engine; do [ -d "$$dir" ] && dirs="$$dirs $$dir"; done; \
+	for dir in ui shared engine scenes; do [ -d "$$dir" ] && dirs="$$dirs $$dir"; done; \
 	pnpm exec madge --circular --extensions ts $$dirs
 	@$(MAKE) test
 	@$(MAKE) size

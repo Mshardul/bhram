@@ -19,6 +19,7 @@
         "ui/**/*.js",
         "ui/**/*.svelte",
         "shared/**/*.ts",
-        "engine/**/*.ts"
+        "engine/**/*.ts",
+        "scenes/**/*.ts"
     ]
 }

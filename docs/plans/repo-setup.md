@@ -43,7 +43,7 @@ A green skeleton: a "hello" Svelte page at `/bhram/` with every make target, hoo
 - CI runs `make check`, then the Playwright suites in three engines, visual regression, flash analysis and axe.
 - Deploy is a separate job that runs only on `main`, after every check passes, with GitHub's official Pages actions.
 - Hooks stages and times are in [tooling](../v1/delivery/tooling.md).
-- `main` is protected by a ruleset: pull request required, checks required, no force push.
+- `main` is protected by a ruleset: pull request required, checks required, no force push. The owner can bypass it.
 
 ## Layout additions to the spec
 

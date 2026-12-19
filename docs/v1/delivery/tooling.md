@@ -47,6 +47,8 @@ The Makefile is the single front door: you, the git hooks and CI all run the sam
 | `make dev-lan` | Dev server over HTTPS on local Wi-Fi, for phone testing |
 | `make playground` | Scene playground |
 | `make new-scene NAME=x` | Scaffold a scene folder from templates |
+| `make mockup-shots` | Screenshots of the current scene mockup for agent review. Defaults: 10 s at 2 fps, plus a contact sheet per scene. Optional: `FILE`, `SCENE`, `DURATION`, `FPS` |
+| `make mockup-video` | 20 s videos of the current scene mockup for human review. Optional: `FILE`, `SCENE`, `DURATION` |
 | `make format` / `make lint` / `make typecheck` / `make test` / `make test-unit` | Individual checks. `make test` includes the Chromium component test; `make test-unit` is the pre-push unit run |
 | `make shaders` | Validate all shaders |
 | `make build` | Production build |

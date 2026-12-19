@@ -24,7 +24,7 @@ export default tseslint.config(
     ...svelte.configs["flat/prettier"],
     eslintConfigPrettier,
     {
-        files: ["ui/**/*.ts", "ui/**/*.svelte"],
+        files: ["ui/**/*.ts", "ui/**/*.svelte", "scenes/**/*.ts"],
         languageOptions: {
             globals: globals.browser,
         },

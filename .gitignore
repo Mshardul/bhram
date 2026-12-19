@@ -17,6 +17,7 @@ blob-report
 .env
 .env.*
 *.local
+.certs
 
 # OS and editor
 .DS_Store

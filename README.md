@@ -17,8 +17,6 @@ Generative trance visuals. Spec: [docs/v1](docs/v1/README.md). Licence: [AGPL-3.
 - [gitleaks](https://github.com/gitleaks/gitleaks)
 - Playwright browsers, installed after the first `make setup`
 
-HTTPS on the local Wi-Fi is not available yet. `mkcert` is still required so that setup can land without a second machine install.
-
 ## Run
 
 ```
@@ -28,6 +26,8 @@ make dev
 ```
 
 Open http://127.0.0.1:5173/bhram/
+
+Trust the local CA once with `mkcert -install`. For a phone on the same Wi-Fi, install that CA on the phone, then run `make dev-lan` and open the HTTPS URL it prints.
 
 ## Checks
 
