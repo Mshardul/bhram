@@ -6,7 +6,7 @@ last_updated: 2026-12-19
 
 # Safety and wellbeing
 
-Safety is enforced by numeric limits and automated checks, not by a warning card alone.
+Warnings are part of the product. Safety is enforced by numeric limits and automated checks, not by a warning card alone.
 
 ## Flash limits (every scene, transition, touch effect and melt)
 

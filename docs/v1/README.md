@@ -8,7 +8,7 @@ last_updated: 2026-12-19
 
 Dec 19, 2026 · @Shardul
 
-Bhram is a PWA of generative, interactive visuals for zoning out, on phone, tablet and laptop. Personal project now; built to grow later.
+Bhram is a PWA of generative, interactive visuals for people in a psychedelic or similar altered state, on phone, tablet and laptop. Personal project now; built to grow later.
 
 This folder is the v1 spec. Read it in this order, or jump to the file you need.
 

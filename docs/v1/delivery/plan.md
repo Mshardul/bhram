@@ -23,7 +23,7 @@ Building starts with a vertical slice, not the full platform: the scenes decide 
 
 ## Open items
 
-- [ ] **Scenes round:** the v1 scene list (a three-scene first cut was proposed by reviewers), the signature scene and its Lite version, each scene’s look, motif, motion, touch response, trails and UI motion profile, scene curation, afterimage safety review.
+- [ ] **Scenes round:** the v1 scene list, the signature scene and its Lite version, each scene’s look, motif, motion, touch response, trails and UI motion profile, scene curation, afterimage safety review. Next scenes pass uses a lens other than point of view.
 - [ ] **Mockup phase:** panel material (tinted vs frosted), accent colour (neutral vs scene-tinted), scene picker cards, app icon and splash, wordmark, subtitle wording.
 - [ ] **Setting defaults:** Energy, Colours (options and default), Brightness, Warm night filter.
 - [ ] **Provisional safety numbers:** flash and luminance caps, gentle-mode caps, written before the first scene is treated as finished.
