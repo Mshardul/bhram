@@ -1,4 +1,4 @@
-.PHONY: help deps setup dev dev-lan playground new-scene format lint typecheck test e2e shaders secrets build preview size check hooks-pre-commit hooks-commit-msg release clean
+.PHONY: help deps setup dev dev-lan playground new-scene format lint typecheck test test-unit e2e shaders secrets build preview size check hooks-pre-commit hooks-commit-msg release clean
 
 help: deps
 	@printf '%s\n' \
@@ -12,14 +12,15 @@ help: deps
 		'  format      Format with Prettier' \
 		'  lint        Lint with ESLint' \
 		'  typecheck   Typecheck TypeScript and Svelte' \
-		'  test        Unit tests and the logic coverage gate' \
+		'  test        Unit tests, the logic coverage gate, and the Chromium component test' \
+		'  test-unit   Unit tests and the logic coverage gate' \
 		'  e2e         Playwright smoke test in Chromium, Firefox and WebKit' \
 		'  shaders     Validate shaders' \
 		'  secrets     Scan the repo with gitleaks' \
 		'  build       Production build' \
 		'  preview     Serve the production build' \
 		'  size        Check the gzipped core against budget/core-gzip-bytes' \
-		'  check       Lockfile, format, lint, typecheck, shaders, secrets, knip, madge, unit tests, build, size' \
+		'  check       Lockfile, format, lint, typecheck, shaders, secrets, knip, madge, unit and component tests, build, size' \
 		'  release     Tag a version and write the changelog (BH-018)' \
 		'  clean       Remove build outputs and caches'
 
@@ -59,8 +60,11 @@ typecheck: deps
 	pnpm exec svelte-check --tsconfig ./tsconfig.app.json --threshold error
 	pnpm exec tsc -b --pretty false
 
-test: deps
-	pnpm exec vitest run --coverage
+test-unit: deps
+	pnpm exec vitest run --project unit --coverage
+
+test: test-unit
+	pnpm exec vitest run --project browser
 
 e2e: deps
 	pnpm exec playwright test
@@ -89,7 +93,7 @@ check: deps
 	@dirs=''; \
 	for dir in ui shared engine; do [ -d "$$dir" ] && dirs="$$dirs $$dir"; done; \
 	pnpm exec madge --circular --extensions ts $$dirs
-	pnpm exec vitest run --coverage
+	@$(MAKE) test
 	@$(MAKE) size
 
 secrets:

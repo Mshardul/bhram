@@ -47,7 +47,7 @@ The Makefile is the single front door: you, the git hooks and CI all run the sam
 | `make dev-lan` | Dev server over HTTPS on local Wi-Fi, for phone testing |
 | `make playground` | Scene playground |
 | `make new-scene NAME=x` | Scaffold a scene folder from templates |
-| `make format` / `make lint` / `make typecheck` / `make test` | Individual checks |
+| `make format` / `make lint` / `make typecheck` / `make test` / `make test-unit` | Individual checks. `make test` includes the Chromium component test; `make test-unit` is the pre-push unit run |
 | `make shaders` | Validate all shaders |
 | `make build` | Production build |
 | `make preview` | Serve the production build locally |

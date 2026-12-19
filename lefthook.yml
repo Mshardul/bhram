@@ -13,4 +13,4 @@ pre-push:
         typecheck:
             run: make typecheck
         test:
-            run: make test
+            run: make test-unit
