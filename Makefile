@@ -13,11 +13,11 @@ help: deps
 		'  lint        Lint with ESLint' \
 		'  typecheck   Typecheck TypeScript and Svelte' \
 		'  test        Unit tests and the logic coverage gate' \
-		'  shaders     Validate shaders. No shaders yet passes; a .glsl file fails until BH-006.' \
+		'  shaders     Validate shaders' \
 		'  build       Production build' \
 		'  preview     Serve the production build' \
-		'  size        Core size budget (BH-008)' \
-		'  check       Lockfile, format, lint, typecheck, shaders, knip, madge, unit tests, build' \
+		'  size        Check the gzipped core against budget/core-gzip-bytes' \
+		'  check       Lockfile, format, lint, typecheck, shaders, knip, madge, unit tests, build, size' \
 		'  release     Tag a version and write the changelog (BH-018)' \
 		'  clean       Remove build outputs and caches'
 
@@ -60,19 +60,17 @@ test: deps
 	pnpm exec vitest run --coverage
 
 shaders: deps
-	@found=$$(find . -name '*.glsl' -not -path './node_modules/*' -not -path './dist/*' -print -quit); \
-	if [ -n "$$found" ]; then echo "shader validation is BH-006 ($$found)" >&2; exit 1; fi; \
-	echo 'no shaders to validate'
+	node scripts/shaders.ts
 
 build: deps
 	pnpm exec vite build
+	node scripts/shaders.ts --bundle
 
 preview: deps
 	pnpm exec vite preview
 
-size: deps
-	@echo 'core size budget is BH-008' >&2
-	@exit 1
+size: build
+	node scripts/size.ts
 
 check: deps
 	pnpm exec prettier --check .
@@ -85,7 +83,7 @@ check: deps
 	for dir in ui shared engine; do [ -d "$$dir" ] && dirs="$$dirs $$dir"; done; \
 	pnpm exec madge --circular --extensions ts $$dirs
 	pnpm exec vitest run --coverage
-	pnpm exec vite build
+	@$(MAKE) size
 
 release: deps
 	@echo 'release is BH-018' >&2

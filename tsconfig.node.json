@@ -16,5 +16,10 @@
         "erasableSyntaxOnly": true,
         "noFallthroughCasesInSwitch": true
     },
-    "include": ["vite.config.ts", "vitest.config.ts", "knip.ts"]
+    "include": [
+        "vite.config.ts",
+        "vitest.config.ts",
+        "knip.ts",
+        "scripts/**/*.ts"
+    ]
 }

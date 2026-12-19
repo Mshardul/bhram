@@ -15,6 +15,7 @@
     },
     "include": [
         "ui/**/*.ts",
+        "ui/**/*.d.ts",
         "ui/**/*.js",
         "ui/**/*.svelte",
         "shared/**/*.ts",

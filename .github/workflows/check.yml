@@ -1,0 +1,29 @@
+name: check
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+            - name: Install pnpm
+              uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+              with:
+                  run_install: false
+            - name: Setup Node
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+              with:
+                  node-version-file: .nvmrc
+                  cache: pnpm
+            - name: Install glslangValidator
+              run: sudo apt-get update && sudo apt-get install -y glslang-tools
+            - name: Check
+              run: make check
