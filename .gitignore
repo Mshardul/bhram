@@ -23,3 +23,6 @@ blob-report
 
 # Local Claude settings
 .claude/settings.local.json
+
+# Brainstorm mockup sessions
+.superpowers/

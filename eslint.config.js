@@ -33,9 +33,11 @@ export default tseslint.config(
         files: [
             "vite.config.ts",
             "vitest.config.ts",
+            "playwright.config.ts",
             "knip.ts",
             "*.config.js",
             "scripts/**/*.ts",
+            "e2e/**/*.ts",
         ],
         languageOptions: {
             globals: globals.node,

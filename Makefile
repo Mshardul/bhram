@@ -1,10 +1,10 @@
-.PHONY: help deps setup dev dev-lan playground new-scene format lint typecheck test shaders build preview size check release clean
+.PHONY: help deps setup dev dev-lan playground new-scene format lint typecheck test e2e shaders secrets build preview size check hooks-pre-commit hooks-commit-msg release clean
 
 help: deps
 	@printf '%s\n' \
 		'Targets:' \
 		'  help        List all targets' \
-		'  setup       Install locked dependencies. Hooks are BH-004. The HTTPS certificate is BH-017.' \
+		'  setup       Install locked dependencies and git hooks. The HTTPS certificate is BH-017.' \
 		'  dev         Dev server' \
 		'  dev-lan     Dev server over HTTPS on local Wi-Fi (BH-017)' \
 		'  playground  Scene playground' \
@@ -13,11 +13,13 @@ help: deps
 		'  lint        Lint with ESLint' \
 		'  typecheck   Typecheck TypeScript and Svelte' \
 		'  test        Unit tests and the logic coverage gate' \
+		'  e2e         Playwright smoke test in Chromium, Firefox and WebKit' \
 		'  shaders     Validate shaders' \
+		'  secrets     Scan the repo with gitleaks' \
 		'  build       Production build' \
 		'  preview     Serve the production build' \
 		'  size        Check the gzipped core against budget/core-gzip-bytes' \
-		'  check       Lockfile, format, lint, typecheck, shaders, knip, madge, unit tests, build, size' \
+		'  check       Lockfile, format, lint, typecheck, shaders, secrets, knip, madge, unit tests, build, size' \
 		'  release     Tag a version and write the changelog (BH-018)' \
 		'  clean       Remove build outputs and caches'
 
@@ -25,9 +27,10 @@ deps:
 	pnpm install --frozen-lockfile
 
 setup: deps
+	pnpm exec lefthook install
 	@printf '%s\n' \
 		'dependencies installed' \
-		'git hooks: BH-004' \
+		'git hooks installed' \
 		'local HTTPS certificate: BH-017'
 
 dev: deps
@@ -59,6 +62,9 @@ typecheck: deps
 test: deps
 	pnpm exec vitest run --coverage
 
+e2e: deps
+	pnpm exec playwright test
+
 shaders: deps
 	node scripts/shaders.ts
 
@@ -78,12 +84,22 @@ check: deps
 	pnpm exec svelte-check --tsconfig ./tsconfig.app.json --threshold error
 	pnpm exec tsc -b --pretty false
 	@$(MAKE) shaders
+	@$(MAKE) secrets
 	pnpm exec knip
 	@dirs=''; \
 	for dir in ui shared engine; do [ -d "$$dir" ] && dirs="$$dirs $$dir"; done; \
 	pnpm exec madge --circular --extensions ts $$dirs
 	pnpm exec vitest run --coverage
 	@$(MAKE) size
+
+secrets:
+	gitleaks detect --redact --no-banner
+
+hooks-pre-commit:
+	node scripts/pre-commit.ts
+
+hooks-commit-msg:
+	node scripts/commit-message.ts '$(FILE)'
 
 release: deps
 	@echo 'release is BH-018' >&2

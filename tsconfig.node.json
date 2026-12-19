@@ -19,7 +19,9 @@
     "include": [
         "vite.config.ts",
         "vitest.config.ts",
+        "playwright.config.ts",
         "knip.ts",
-        "scripts/**/*.ts"
+        "scripts/**/*.ts",
+        "e2e/**/*.ts"
     ]
 }

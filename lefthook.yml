@@ -1,0 +1,16 @@
+pre-commit:
+    commands:
+        checks:
+            run: make hooks-pre-commit
+
+commit-msg:
+    commands:
+        conventional:
+            run: make hooks-commit-msg FILE={1}
+
+pre-push:
+    commands:
+        typecheck:
+            run: make typecheck
+        test:
+            run: make test
